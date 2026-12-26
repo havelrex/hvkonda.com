@@ -19,6 +19,21 @@ if (reel) {
   sync();
 }
 
+// The podcast background plays only while it is on screen, and stays paused once you pause it.
+const studio = document.querySelector(".podcast-bg video");
+if (studio) {
+  const button = document.querySelector(".podcast-toggle");
+  let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+  let seen = false;
+  const update = () => {
+    button.textContent = wanted ? "Pause video" : "Play video";
+    if (wanted && seen) studio.play().catch(() => {}); else studio.pause();
+  };
+  button.addEventListener("click", () => { wanted = !wanted; update(); });
+  new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; update(); }).observe(studio);
+  update();
+}
+
 // Numbers and dates from the resume, which differ from assets/content.js.
 content.roles[0].text = "Rebuilt a dormant, online-only club and grew its hackathon from 280 to 481 participants in one year. Lead an 18-person team and secured sponsors including NVIDIA and Google.";
 content.roles[2].from = "Mar 2026";

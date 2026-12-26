@@ -73,9 +73,24 @@ main section h2 { margin-bottom: 28px; }
 @media (prefers-reduced-motion: reduce) { .shot, .shot video { transition: none; } }
 .photos figure { margin: 0; }
 figcaption { margin-top: 10px; font-size: 14px; color: var(--soft); }
-.listen ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 20px; margin: 8px 0 0; padding: 0; list-style: none; }
-.listen a { display: block; padding: 9px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.listen a:hover { text-decoration-thickness: 2px; }
+/* Podcast: the studio, dimmed, fills the section edge to edge; the places to listen drift past */
+.creative { overflow-x: clip; }
+.creative .podcast { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(56.25vw, 100svh); margin-top: clamp(40px, 6vw, 88px); padding-block: 140px 40px; border: 0; }
+.podcast-bg { position: absolute; z-index: -1; inset-block: 0; left: 50%; width: 100vw; translate: -50%; overflow: hidden; }
+.podcast-bg video { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.95); }
+/* Vignette: dark corners, a darker left side for the words, and edges that melt into the page */
+.podcast-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), transparent 22%, transparent 62%, var(--bg)), linear-gradient(90deg, #0d0e0acc, transparent 55%), radial-gradient(ellipse at 55% 45%, transparent 35%, #0d0e0ad9 100%); }
+.podcast-lead { max-width: 480px; }
+.podcast .name { margin-bottom: 20px; font-size: clamp(44px, 6vw, 88px); line-height: 1; text-transform: none; }
+.podcast .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.podcast-toggle { padding: 12px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.marquee { display: flex; overflow: hidden; margin-top: clamp(48px, 5vw, 72px); -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; animation: marquee 48s linear infinite; }
+.marquee:hover ul, .marquee:focus-within ul { animation-play-state: paused; }
+.marquee a { display: flex; align-items: center; gap: 14px; padding: 12px 32px; font-size: 20px; white-space: nowrap; opacity: .7; transition: opacity .2s; }
+.marquee a:hover, .marquee a:focus-visible { opacity: 1; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee ul { animation: none; } .marquee ul + ul { display: none; } }
 /* Merch: one big shot, the rest at half its size */
 .blurb { max-width: 60ch; margin-bottom: 28px; }
 .merch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -88,10 +103,15 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--soft); }
 .designs { display: grid; grid-template-columns: 1.87fr 1fr 1fr 1fr; gap: 12px; }
 .designs img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; background: #fff; }
 /* Reels: the number, then the covers */
-.reels { display: grid; grid-template-columns: 1.7fr repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; }
-.reels div { padding-right: 20px; }
-.reels .big { margin: 12px 0 16px; font-size: clamp(72px, 9.5vw, 144px); }
-.reels img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 5; object-fit: cover; border-radius: 5px; }
+.reels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.reels .reel-row { display: contents; }
+.reels > div:first-child { padding-right: 12px; }
+.reels .big { margin: 12px 0 16px; font-size: clamp(56px, 7.6vw, 120px); }
+.reels .film { position: relative; }
+.reels .shot { position: relative; aspect-ratio: 3 / 5; }
+/* Instagram's own embed, cropped to the cover: 54px header above, black bars either side */
+.reels iframe { position: absolute; top: -54px; left: -21.5%; width: 143%; height: calc(100% + 200px); border: 0; pointer-events: none; }
+.reel-label { white-space: nowrap; position: absolute; inset: auto 0 0; padding: 40px 12px 12px; background: linear-gradient(transparent, #0d0e0acc); font-size: 12px; pointer-events: none; }
 .closing { text-align: center; }
 .closing .button { margin-top: 32px; }
 
@@ -113,8 +133,11 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--soft); }
   .exits a { min-height: 220px; }
   .reel div { padding-inline: 20px; }
   .merch, .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reels { grid-template-columns: repeat(6, minmax(0, 1fr)); } .reels div { grid-column: 1 / -1; margin-bottom: 12px; }
-  .reels img { grid-column: span 2; } .reels img:nth-of-type(n + 4) { grid-column: span 3; }
+  .reels { display: block; } .reels .reel-row { display: flex; gap: 12px; margin: 28px -20px 0; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; }
+  .creative .podcast { min-height: 100svh; }
+  .podcast-bg video { height: 62%; }
+  .podcast-bg::after { background: linear-gradient(var(--bg), transparent 16%, transparent 34%, var(--bg) 61.5%), radial-gradient(ellipse at 50% 30%, transparent 35%, #0d0e0ab3 100%); }
+  .reels .film { flex: 0 0 62%; scroll-snap-align: start; }
   .reel .big { font-size: min(72px, 16vw); }
 }
 .features .cover { width: 100%; height: clamp(260px, 36vw, 420px); object-fit: cover; }
