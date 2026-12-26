@@ -1,7 +1,7 @@
 // Overrides for the mockup. Loads between content.js and site.js.
 content.slides = [
   { title: "Dev", text: "Apps, hackathon wins, research", link: "mockup/dev.html", clip: "dev" },
-  { title: "Creative", text: "Promos, podcast, photography", link: "mockup/creative.html", clip: "media" },
+  { title: "Creative", text: "Promos, podcast, merch", link: "mockup/creative.html", clip: "media" },
   { title: "About", text: "BeaverHacks, roles, contact", link: "mockup/about.html", clip: "about" },
 ];
 // Each page gets its own title in the top right pill; Home keeps cycling.
@@ -65,5 +65,25 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connec
       for (const { isIntersecting, target } of entries) (isIntersecting ? start : stop)(target);
     }, { rootMargin: "-50% 0px -50% 0px" });
     cards.forEach((card) => middle.observe(card));
+  }
+}
+
+// Promo cards with their own page: remember where the card was when it's clicked,
+// so the video at the top of that page can open up from the same spot.
+document.querySelectorAll('.film[href^="mockup/"]').forEach((card) => card.addEventListener("click", (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const { top, right, bottom, left } = card.querySelector(".shot").getBoundingClientRect();
+  sessionStorage.setItem("opened", JSON.stringify({ page: card.getAttribute("href"), top, right, bottom, left }));
+}));
+const opened = JSON.parse(sessionStorage.getItem("opened"));
+if (opened && location.pathname.endsWith(opened.page)) {
+  sessionStorage.removeItem("opened");
+  if (reel && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const header = reel.parentElement;
+    const box = header.getBoundingClientRect();
+    const edges = [opened.top - box.top, box.right - opened.right, box.bottom - opened.bottom, opened.left - box.left];
+    const timing = { duration: 750, easing: "cubic-bezier(.22, .8, .24, 1)", fill: "backwards" };
+    header.animate([{ clipPath: `inset(${edges.map((edge) => `${Math.max(0, edge)}px`).join(" ")} round 5px)` }, { clipPath: "inset(0 round 0)" }], timing);
+    document.querySelector("main").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 450, fill: "backwards" });
   }
 }

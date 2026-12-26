@@ -59,26 +59,39 @@ main section h2 { margin-bottom: 28px; }
 .reel div { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 120px 24px 24px; background: linear-gradient(transparent, #0d0e0ae6); }
 .reel button { height: 44px; padding: 0 18px; border: 0; background: var(--ink); color: var(--bg); font: inherit; font-size: 14px; cursor: pointer; }
 .creative main { width: min(1480px, 100%); }
-/* Three tall cards; the one you point at grows into the gaps beside it */
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 16px; }
-.shot { position: relative; display: block; aspect-ratio: 33 / 40; overflow: hidden; border-radius: 5px; background: #181914; transition: scale .5s cubic-bezier(.16, 1, .3, 1); }
+/* Two by two; the card you point at grows into the gaps beside it */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 20px; }
+.shot { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 5px; background: #181914; transition: scale .5s cubic-bezier(.16, 1, .3, 1); }
 .shot img, .shot video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .shot video { opacity: 0; transition: opacity .3s; }
 .shot.playing video { opacity: 1; }
 .film-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-top: 22px; color: var(--soft); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 .film-title b { color: var(--ink); font: italic 400 clamp(28px, 2.7vw, 40px)/1.1 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; text-transform: none; }
+.film-text { display: block; max-width: 58ch; margin-top: 12px; }
 .film:hover b, .film:focus-visible b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-@media (hover: hover) and (min-width: 701px) { .film:hover, .film:focus-visible { position: relative; z-index: 1; } .film:hover .shot, .film:focus-visible .shot { scale: 1.05; } }
+@media (hover: hover) and (min-width: 701px) { .film:hover, .film:focus-visible { position: relative; z-index: 1; } .film:hover .shot, .film:focus-visible .shot { scale: 1.025; } }
 @media (prefers-reduced-motion: reduce) { .shot, .shot video { transition: none; } }
 .photos figure { margin: 0; }
 figcaption { margin-top: 10px; font-size: 14px; color: var(--soft); }
-.podcast { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px 48px; align-items: center; padding: 40px; background: #ee2318; color: var(--bg); }
-.podcast .button { background: var(--bg); color: var(--ink); margin-top: 24px; }
-.episode img { width: 100%; height: auto; }
-.listen { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid #0d0e0a66; }
 .listen ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 20px; margin: 8px 0 0; padding: 0; list-style: none; }
 .listen a { display: block; padding: 9px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .listen a:hover { text-decoration-thickness: 2px; }
+/* Merch: one big shot, the rest at half its size */
+.blurb { max-width: 60ch; margin-bottom: 28px; }
+.merch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.merch img { display: block; width: 100%; height: 100%; min-height: 0; aspect-ratio: 2 / 3; object-fit: cover; }
+.merch .main-shot { grid-area: span 2 / span 2; }
+.merch .wide { grid-column: span 2; aspect-ratio: auto; }
+.story-lead { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px 64px; align-items: end; }
+.story-lead p + p { margin-top: 16px; }
+.story-lead .actions { margin-top: 28px; }
+.designs { display: grid; grid-template-columns: 1.87fr 1fr 1fr 1fr; gap: 12px; }
+.designs img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; background: #fff; }
+/* Reels: the number, then the covers */
+.reels { display: grid; grid-template-columns: 1.7fr repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.reels div { padding-right: 20px; }
+.reels .big { margin: 12px 0 16px; font-size: clamp(72px, 9.5vw, 144px); }
+.reels img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 5; object-fit: cover; border-radius: 5px; }
 .closing { text-align: center; }
 .closing .button { margin-top: 32px; }
 
@@ -94,11 +107,14 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--soft); }
 .story p + p { margin-top: 16px; }
 
 @media (max-width: 700px) {
-  .jobs, .lead-project, .winners, .exits, .tiles, .podcast, .intro, .numbers, .story { grid-template-columns: minmax(0, 1fr); }
+  .jobs, .lead-project, .winners, .exits, .tiles, .intro, .numbers, .story, .story-lead { grid-template-columns: minmax(0, 1fr); }
   .features > :nth-child(n) { grid-column: 1 / -1; }
-  .lead-project { padding: 28px 20px; } .podcast { padding: 24px 20px; }
+  .lead-project { padding: 28px 20px; }
   .exits a { min-height: 220px; }
   .reel div { padding-inline: 20px; }
+  .merch, .designs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reels { grid-template-columns: repeat(6, minmax(0, 1fr)); } .reels div { grid-column: 1 / -1; margin-bottom: 12px; }
+  .reels img { grid-column: span 2; } .reels img:nth-of-type(n + 4) { grid-column: span 3; }
   .reel .big { font-size: min(72px, 16vw); }
 }
 .features .cover { width: 100%; height: clamp(260px, 36vw, 420px); object-fit: cover; }
