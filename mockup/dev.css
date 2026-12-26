@@ -1,0 +1,124 @@
+/* Alternate Dev page: the page as a code editor. Loaded after assets/style.css.
+   Everything sits on a 20px line so it matches the numbered lines drawn by dev.js. */
+:root { --l: 20px; --gutter: 48px; --n: 6; --col: calc((100vw - var(--gutter)) / var(--n)); --red: #ee2318; }
+html { scrollbar-width: none; }
+body { font-size: 13px; line-height: var(--l); overflow-x: clip; }
+header { position: fixed; inset: 0 0 auto; z-index: 5; }
+#lines { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main { position: relative; z-index: 1; width: auto; margin: 0; padding: 0 0 calc(var(--l) * 6) var(--gutter); overflow-x: clip; }
+main h1, main h2, main h3 { font-size: inherit; line-height: inherit; }
+section + section { margin-top: 0; padding-top: 0; border: 0; }
+
+.huge { display: block; font: 900 var(--size)/.8 "Big Shoulders", Impact, sans-serif !important; height: round(up, calc(var(--size) * .8), var(--l)); margin: 0 0 0 -.03em; text-transform: uppercase; white-space: nowrap; color: #d9d6cd; }
+.top { padding: calc(var(--l) * 5) 0 calc(var(--l) * 3); }
+.top .huge { --size: calc((100vw - var(--gutter)) * .232); }
+.say { width: fit-content; margin-top: var(--l); padding-right: .3em; background: var(--bg); font: italic 400 clamp(30px, 3.6vw, 52px)/calc(var(--l) * 3) "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
+
+/* Top three: two grid columns each, on a solid ground */
+.cards { display: grid; grid-template-columns: repeat(3, calc(var(--col) * 2)); }
+.pick { position: relative; display: flex; flex-direction: column; align-items: flex-start; margin-right: 20px; padding-bottom: var(--l); background: var(--bg); font-size: 14px; }
+.pick .ph, .pick .shot { width: 100%; }
+.pick .shot { border: 0; }
+.won { margin-top: var(--l); padding: 0 10px; background: var(--red); color: #0d0e0a; font-size: 13px; font-weight: 500; line-height: 26px; }
+main .pick-name { margin: 12px 0 8px; font: italic 400 clamp(40px, 4vw, 56px)/1 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; text-transform: none; }
+.pick p { max-width: 42ch; }
+.pick .stack { margin-top: 10px; color: var(--soft); font-size: 13px; }
+.pick .code { margin-top: 10px; text-decoration: underline; text-underline-offset: 4px; }
+.pick:hover .pick-name a, .pick:focus-within .pick-name a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.pick:hover .ph, .pick:focus-within .ph, .pick:hover .shot, .pick:focus-within .shot { outline: 2px solid var(--red); outline-offset: -2px; }
+
+/* Lists drawn in slashes and dashes */
+.table { position: relative; margin: calc(var(--l) * 3) 0 0; padding: 0; list-style: none; background: var(--bg); }
+.table li, .table .cap { position: relative; }
+.rule { height: var(--l); overflow: hidden; white-space: nowrap; color: #85867f; }
+.rule::before { content: "/ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+.rule.thick::before { content: "/ ================================================================================================================================================================================================================================================================================================"; }
+.cells { position: relative; display: grid; grid-template-columns: var(--col) calc(var(--col) * 4) var(--col); height: var(--l); }
+.cells > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 12px; }
+.cells > *::before { content: "/ "; color: #85867f; }
+.cap h2 { font-weight: 500; }
+.cap .cells { font-weight: 500; text-transform: uppercase; }
+.go { isolation: isolate; }
+.go::after { content: ""; position: absolute; z-index: -1; inset: calc(var(--l) * -.5) -100vw; }
+.go:hover, .go:focus-within { color: #0d0e0a; }
+.go:hover::after, .go:focus-within::after { background: var(--red); }
+.go:hover > *::before, .go:focus-within > *::before { color: #0d0e0a; }
+.go a { text-decoration: underline; text-underline-offset: 4px; }
+.go .open { font-weight: 500; }
+/* The project name's link covers its whole row or card; GitHub sits above it */
+.open::after { content: ""; position: absolute; inset: 0; }
+.go .open::after { inset: calc(var(--l) * -.5) 0; }
+.code { position: relative; z-index: 1; }
+.code:hover { text-decoration-thickness: 2px; }
+.go a:focus-visible { outline: 1px solid #0d0e0a; outline-offset: 2px; }
+li:hover, li:focus-within { z-index: 1; }
+
+.ph { display: grid; place-items: center; aspect-ratio: 16 / 9; color: #b9b7b0; background: repeating-linear-gradient(90deg, #22231e 0 calc(100% / 19 - 2px), #15160f calc(100% / 19 - 2px) calc(100% / 19)); }
+#peek { position: fixed; z-index: 4; top: 0; left: 0; width: 300px; pointer-events: none; opacity: 0; scale: .6; border: 1px solid var(--ink); transition: opacity .2s, scale .4s cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: reduce) { #peek { transition: none; } }
+#peek.on { opacity: 1; scale: 1; }
+#peek img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* An opened project: a small title, the work in a window, then the write-up */
+.file { --w: calc(var(--col) * 4); --in: var(--col); position: relative; padding-top: calc(var(--l) * 5); }
+.file .huge { --size: 75px; }
+.win { width: var(--w); margin: calc(var(--l) * 2) 0 0 var(--in); }
+.win .bar { display: flex; align-items: center; gap: 6px; height: var(--l); padding-left: 12px; border-radius: 6px 6px 0 0; background: #2a2b26; }
+.win .bar i { width: 7px; height: 7px; border-radius: 50%; background: #55564f; }
+.film { position: relative; height: round(calc(var(--w) * 9 / 16), var(--l)); overflow: hidden; border-radius: 0 0 6px 6px; background-color: #181914; }
+.film.ph { aspect-ratio: auto; font-size: 14px; }
+.film a, .film img, .film iframe { display: block; width: 100%; height: 100%; border: 0; }
+.film img { object-fit: cover; object-position: top; }
+.play span { position: absolute; left: 20px; bottom: 20px; padding: 8px 16px; background: var(--ink); color: #0d0e0a; }
+.play:hover span, .play:focus-visible span { background: var(--red); }
+.win figcaption, .info > div > *, .info dt, .info dd { width: fit-content; background: var(--bg); }
+.win figcaption { margin-top: var(--l); padding-right: 8px; }
+.win figcaption::before { content: "- "; }
+.info { display: grid; grid-template-columns: calc(var(--col) * 3) var(--col); width: var(--w); margin: calc(var(--l) * 3) 0 var(--l) var(--in); }
+.info > div { padding-right: 32px; }
+.info > div > * { max-width: 72ch; }
+.info h2 { margin-top: var(--l); font-weight: 700; }
+.info ul { margin: 0; padding: 0 0 0 2ch; list-style: none; }
+.info li::before { content: "- "; margin-left: -2ch; }
+.info dl { margin: 0; } .info dt { font-weight: 700; } .info dd { margin: 0 0 var(--l); overflow-wrap: anywhere; }
+.info a { color: #ff5a4f; text-decoration: underline; text-underline-offset: 4px; }
+.info a:hover { color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin: calc(var(--l) * 2) 0 0 var(--in); }
+/* The project's main tools, huge and barely there */
+.behind { position: absolute; z-index: -1; inset: calc(var(--l) * 13) 0 auto 0; margin: 0; overflow: clip; color: rgb(255 255 255 / .045); font: 900 22vw/.9 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.behind span { display: block; }
+.behind span + span { text-align: right; }
+
+/* Bottom bar: open files and current line */
+.tabs { position: fixed; justify-self: stretch; z-index: 5; inset: auto 0 0; display: flex; align-items: stretch; height: 36px; background: #181914; border-top: 1px solid #33342e; line-height: 35px; }
+.tabs a { padding: 0 18px; border-right: 1px solid #33342e; color: #a3a39c; }
+.tabs a[aria-current] { background: var(--bg); color: var(--ink); box-shadow: inset 0 2px var(--red); }
+.tabs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.tabs .cv { margin-left: auto; border: 0; color: var(--ink); }
+.tabs .hub { border: 0; }
+.tabs p { padding: 0 18px; color: #a3a39c; }
+footer { display: none; }
+[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  :root { --n: 4; }
+  .cells { grid-template-columns: var(--col) calc(var(--col) * 2) var(--col); }
+  .cards { grid-template-columns: 1fr; gap: calc(var(--l) * 2); }
+  .file { --w: calc(100vw - var(--gutter) - 20px); --in: 0px; }
+  .info { grid-template-columns: 1fr; gap: var(--l); }
+  .info > div { padding-right: 0; }
+}
+@media (max-width: 600px) {
+  :root { --n: 2; --gutter: 34px; }
+  .cells { grid-template-columns: var(--col) var(--col); }
+  .cells > :nth-child(2) { display: none; }
+  .file .huge { --size: 60px; }
+  .play span { left: 12px; bottom: 12px; }
+  .say { line-height: calc(var(--l) * 2); }
+  .tabs p { display: none; }
+  .tabs a { padding: 0 14px; white-space: nowrap; }
+  /* Short on space: "GitHub", and only while no project is open */
+  .tabs .hub span { font-size: 0; }
+  .tabs .hub span::before { content: "GitHub"; font-size: 14px; }
+  .tabs .opened ~ .hub { display: none; }
+}

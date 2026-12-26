@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev, alternate | Mockup</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="mockup-alt/dev.css">
+</head>
+<body>
+<canvas id="lines" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="mockup/index.html" aria-label="Havel Konda, home"><b>KONDA</b> <i>havel</i></a>
+  <nav aria-label="Main">
+    <a href="mockup-alt/dev.html" aria-current="page">Dev</a>
+    <a href="mockup/media.html">Media</a>
+    <a href="mockup/about.html">About</a>
+  </nav>
+  <p class="status" aria-hidden="true"><span class="title" data-text="Developer">Developer</span></p>
+</header>
+<main>
+<div data-file="dev">
+<section class="top">
+<h1 class="huge wipe">Developer</h1>
+<p class="say wipe">I build apps, win hackathons, and run one.</p>
+</section>
+<section class="cards" aria-label="Top projects">
+<article class="pick">
+<div class="ph wipe">OSU events demo clip</div>
+<p class="won">1,400 daily users</p>
+<h2 class="pick-name"><a class="open" href="mockup-alt/dev.html#osu-events">OSU events</a></h2>
+<p>The events app for clubs and organizations across Oregon State.</p>
+<p class="stack">React Native, TypeScript, Firebase</p>
+
+</article>
+<article class="pick">
+<img class="shot wipe" src="assets/images/shot-minty-world.jpg" alt="">
+<p class="won">Won Visa track, DubHacks 2025</p>
+<h2 class="pick-name"><a class="open" href="mockup-alt/dev.html#minty">Minty</a></h2>
+<p>Pays kids to brush their teeth, and checks it on camera.</p>
+<p class="stack">Next.js, TypeScript, Prisma, PostgreSQL</p>
+<a class="code" href="https://github.com/owenkrause/minty" target="_blank" rel="noopener">GitHub ↗</a>
+</article>
+<article class="pick">
+<img class="shot wipe" src="assets/images/demo-crwl.jpg" alt="">
+<p class="won">Won Best Use of Ghost, Deep Agents</p>
+<h2 class="pick-name"><a class="open" href="mockup-alt/dev.html#crwl">Crwl</a></h2>
+<p>8 Claude agents research any topic on the live web at once.</p>
+<p class="stack">Python, Claude, PostgreSQL, Next.js</p>
+<a class="code" href="https://github.com/shuripurin/crwl" target="_blank" rel="noopener">GitHub ↗</a>
+</article>
+</section>
+<ul class="table ">
+<li class="cap"><div class="rule thick"></div><div class="cells"><h2>More projects</h2><span>Stack</span><span>Year</span><span>Code</span></div></li>
+<li><div class="rule"></div><div class="cells go" data-peek="assets/images/demo-midas.jpg"><span><a class="open" href="mockup-alt/dev.html#midas">Midas</a></span><span>React Native, TypeScript, Supabase, Gemini, Stripe</span><span>2026</span><span><a class="code" href="https://github.com/havelrex/midas" target="_blank" rel="noopener">GitHub ↗</a></span></div></li>
+<li><div class="rule"></div><div class="cells go" ><span><a class="open" href="mockup-alt/dev.html#capstone">Capstone</a></span><span>C, JavaScript, Electron, MediaPipe</span><span>2026 - 27</span><span><a class="code" href="https://github.com/just1nlee/osu-capstone" target="_blank" rel="noopener">GitHub ↗</a></span></div></li>
+<li><div class="rule"></div><div class="cells go" data-peek="assets/images/demo-bastinel.jpg"><span><a class="open" href="mockup-alt/dev.html#bastinel">Bastinel</a></span><span>TypeScript, Next.js, Tailwind CSS, AWS Lambda</span><span>2025</span><span><a class="code" href="https://github.com/just1nlee/bastinel" target="_blank" rel="noopener">GitHub ↗</a></span></div></li>
+<li aria-hidden="true"><div class="rule thick"></div></li>
+</ul>
+</div>
+<article class="file" data-file="osu-events" hidden>
+<h1 class="huge wipe">OSU events</h1>
+<div class="ph wipe">OSU events demo clip</div>
+<div class="info"><div><p>The events app for clubs and organizations across Oregon State. 1,400 people use it every day.</p><p>I co-lead development and focus on the front end: navigation, event tags, and the clubs and organizations pages.</p><p>In March 2026 we opened it up to student clubs across campus.</p></div><dl><dt>Role</dt><dd>Co-lead developer</dd><dt>For</dt><dd>OSU Honors College</dd><dt>Stack</dt><dd>React Native, TypeScript, Firebase</dd></dl></div>
+<div class="links"><a class="button" href="mockup-alt/dev.html#minty">Next: Minty</a><a class="button" href="mockup-alt/dev.html#">All projects</a></div>
+</article>
+<article class="file" data-file="minty" hidden>
+<h1 class="huge wipe">Minty</h1>
+<div class="film"><a class="play" href="https://www.youtube.com/watch?v=6zFIcCkib3g" data-video="6zFIcCkib3g" data-title="Minty demo"><img src="assets/images/demo-minty.jpg" alt=""><span>Play demo, 3:16</span></a></div>
+<div class="info"><div><p>Gets kids to brush their teeth by paying them for it. Gemini checks the brushing on camera in real time.</p><p>Kids and parents each get their own screens. Parents set the reward rates, and Stripe handles the payments.</p></div><dl><dt>Result</dt><dd>Won the Visa track, DubHacks 2025</dd><dt>Field</dt><dd>1,000+ contestants</dd><dt>Team</dt><dd>3 people</dd><dt>Stack</dt><dd>Next.js, TypeScript, Prisma, PostgreSQL</dd></dl></div>
+<div class="shots"><img src="assets/images/shot-minty-world.jpg" alt="The kid's home screen, with a crowned set of teeth on a cloud" loading="lazy"><img src="assets/images/shot-minty-parent.jpg" alt="The parent dashboard, showing teeth ready for payment" loading="lazy"></div>
+<div class="links"><a class="button" href="https://github.com/owenkrause/minty" target="_blank" rel="noopener">GitHub</a><a class="button" href="mockup-alt/dev.html#crwl">Next: Crwl</a><a class="button" href="mockup-alt/dev.html#">All projects</a></div>
+</article>
+<article class="file" data-file="crwl" hidden>
+<h1 class="huge wipe">Crwl</h1>
+<div class="film"><img src="assets/images/demo-crwl.jpg" alt="The Crwl dashboard, with progress, agents and recent activity"></div>
+<div class="info"><div><p>Give it a topic and 8 Claude agents research the live web at once, feeding a dashboard as they go.</p><p>The agents share one PostgreSQL database, with row locking so no two of them pick up the same work.</p></div><dl><dt>Result</dt><dd>Won Best Use of Ghost, Deep Agents Hackathon</dd><dt>Where</dt><dd>AWS Loft, San Francisco</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>Python, Claude, PostgreSQL, Next.js</dd></dl></div>
+<div class="shots"><img src="assets/images/shot-crwl-results.jpg" alt="Labeled research results on coral reef restoration" loading="lazy"><img src="assets/images/shot-crwl-log.jpg" alt="The activity log of every agent" loading="lazy"></div>
+<div class="links"><a class="button" href="https://github.com/shuripurin/crwl" target="_blank" rel="noopener">GitHub</a><a class="button" href="mockup-alt/dev.html#midas">Next: Midas</a><a class="button" href="mockup-alt/dev.html#">All projects</a></div>
+</article>
+<article class="file" data-file="midas" hidden>
+<h1 class="huge wipe">Midas</h1>
+<div class="film"><a class="play" href="https://www.youtube.com/watch?v=k7xBu099EYY" data-video="k7xBu099EYY" data-title="Midas demo"><img src="assets/images/demo-midas.jpg" alt=""><span>Play demo, 3:42</span></a></div>
+<div class="info"><div><p>Take a photo of a product and get a score from 0 to 100, plus one verdict: good buy, wait, or skip.</p><p>Gemini identifies the product, then the server scores its quality, reviews, price, and timing. You can buy it on the spot or set a target price and have it bought when the price drops. Payments run in Stripe's test mode.</p></div><dl><dt>Built at</dt><dd>DubHacks 2026</dd><dt>Track</dt><dd>Visa</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>React Native, TypeScript, Supabase, Gemini, Stripe</dd></dl></div>
+<div class="links"><a class="button" href="https://github.com/havelrex/midas" target="_blank" rel="noopener">GitHub</a><a class="button" href="mockup-alt/dev.html#capstone">Next: Capstone</a><a class="button" href="mockup-alt/dev.html#">All projects</a></div>
+</article>
+<article class="file" data-file="capstone" hidden>
+<h1 class="huge wipe">Capstone</h1>
+<div class="ph wipe">Capstone demo clip</div>
+<div class="info"><div><p>Control your terminal with hand gestures. A camera reads your hand, and the gesture you make moves, opens, or closes terminal panes.</p><p>It's a working prototype on top of tmux today. The team is building its own terminal multiplexer in C to replace that.</p></div><dl><dt>For</dt><dd>Oregon State, CS 461/462</dd><dt>Team</dt><dd>4 people</dd><dt>Status</dt><dd>In progress</dd><dt>Stack</dt><dd>C, JavaScript, Electron, MediaPipe</dd></dl></div>
+<div class="links"><a class="button" href="https://github.com/just1nlee/osu-capstone" target="_blank" rel="noopener">GitHub</a><a class="button" href="mockup-alt/dev.html#bastinel">Next: Bastinel</a><a class="button" href="mockup-alt/dev.html#">All projects</a></div>
+</article>
+<article class="file" data-file="bastinel" hidden>
+<h1 class="huge wipe">Bastinel</h1>
+<div class="film"><a class="play" href="https://www.youtube.com/watch?v=I92Z40NnrEc" data-video="I92Z40NnrEc" data-title="Bastinel demo"><img src="assets/images/demo-bastinel.jpg" alt=""><span>Play demo, 2:00</span></a></div>
+<div class="info"><div><p>A chatbot that checks its own answers. Two AI models each answer your question, then two more judge those answers.</p><p>You get one score for how much to trust the result, along with the reasoning behind it.</p></div><dl><dt>Built at</dt><dd>Quackhacks 2.0</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>TypeScript, Next.js, Tailwind CSS, AWS Lambda</dd></dl></div>
+<div class="links"><a class="button" href="https://github.com/just1nlee/bastinel" target="_blank" rel="noopener">GitHub</a><a class="button" href="mockup-alt/dev.html#osu-events">Next: OSU events</a><a class="button" href="mockup-alt/dev.html#">All projects</a></div>
+</article>
+</main>
+<div id="peek" aria-hidden="true"><img alt="" width="300" height="169"></div>
+<nav class="tabs" aria-label="Open files" style="font:inherit;font-size:13px;line-height:35px;padding:0;backdrop-filter:none;background:#181914"><a href="mockup-alt/dev.html#">dev.tsx</a><a class="hub" href="https://github.com/havelrex" target="_blank" rel="noopener">github.com/havelrex ↗</a><p aria-hidden="true">Line 1</p></nav>
+<script src="assets/content.js"></script>
+<script>content.titles = ["Developer"];</script>
+<script src="assets/site.js"></script>
+<script src="mockup-alt/dev.js"></script>
+</body>
+</html>
