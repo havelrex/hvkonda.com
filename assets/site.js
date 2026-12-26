@@ -72,8 +72,8 @@ for (const list of document.querySelectorAll("[data-list]")) {
 
 const contact = document.querySelector("#contact");
 if (contact) {
-  const { linkedin, email } = content.contact;
-  const links = [["LinkedIn", linkedin, linkedin], ["Email", email && `mailto:${email}`, email]];
+  const { linkedin, instagram } = content.contact;
+  const links = [["LinkedIn", linkedin, linkedin], ["Instagram", instagram, instagram]];
   contact.append(...links.map(([name, href, text]) =>
     el("a", { className: "row", ...(href && { href }) },
       el("h3", { textContent: name }), el("p", { textContent: text || "Add your link" }))));

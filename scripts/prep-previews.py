@@ -19,11 +19,15 @@ CLIPS = {
     "podcast": ("source/podcast.mp4", [(3.6, 9.0, .5), (66.6, 71.6, .5), (118.4, 123.6, .5), (186.6, 192.0, .5)]),
 }
 
+# The same shots uncropped, for the full-screen Creative part of Home.
+for name in ("2027", "2026", "hoodies", "2025"):
+    CLIPS[f"wide-{name}"] = CLIPS[name]
+
 def cut(name):
     src, shots = CLIPS[name]
     inputs, chain = [], ""
     tall = name.endswith("-short")
-    wide = name == "podcast"
+    wide = name == "podcast" or name.startswith("wide-")
     size = "540:900" if tall else "1920:1080" if wide else "1200:900"
     for i, (a, b, x) in enumerate(shots):
         inputs += ["-ss", str(a), "-t", f"{b - a:.3f}", "-i", src]
@@ -31,17 +35,35 @@ def cut(name):
         if tall:
             crop = "crop=iw:iw*5/3"
         if wide:
-            crop = "null"
+            crop = "crop=min(iw\\,ih*16/9):min(ih\\,iw*9/16)"
         chain += f"[{i}:v]{crop},scale={size}:flags=lanczos,setsar=1,fps=24000/1001,format=yuv420p[v{i}];"
     chain += "".join(f"[v{i}]" for i in range(len(shots))) + f"concat=n={len(shots)}[v]"
     out = f"assets/video/preview-{name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", chain, "-map", "[v]", "-an",
                     "-c:v", "libx264", "-crf", "25", "-preset", "slow", "-movflags", "+faststart", out], check=True)
+    if name.startswith("wide-"):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-frames:v", "1", "-q:v", "4", "-vf", "format=yuvj420p", f"assets/images/{name}.jpg"], check=True)
     if name != "hoodies" and not tall and not wide:  # its first shot differs from the card's picture, which stays as it is
         a, _, x = shots[0]
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-i", src, "-frames:v", "1", "-q:v", "3", "-vf",
                         f"crop=ih*4/3:ih:iw*{x}-ow/2:0,scale=1440:1080,format=yuvj420p", f"assets/images/promo-{name}.jpg"], check=True)
 
+# The Home cover: the steps shot that ends the 2027 promo, cropped in a little and
+# toward the bottom so faces sit above the big name. The phone version is centred on Havel.
+def cover():
+    src, start, length = "source/promo-2027.mp4", 31.55, 5.0
+    for name, crop, size in (("cover", "crop=iw*.9:ih*.9:iw*.032:ih*.1", "1920:1080"), ("cover-mobile", "crop=ih*.9*9/16:ih*.9:iw*.482-ow/2:ih*.1", "720:1280")):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(length), "-i", src, "-an", "-vf",
+                        f"{crop},scale={size}:flags=lanczos,setsar=1,format=yuv420p", "-c:v", "libx264", "-crf", "24", "-preset", "slow",
+                        "-movflags", "+faststart", f"assets/video/{name}.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/video/cover.mp4", "-frames:v", "1", "-q:v", "4", "-vf", "format=yuvj420p", "assets/video/cover.jpg"], check=True)
+
+if sys.argv[1:] == ["cover"]:
+    cover()
+    sys.exit()
+
 names = sys.argv[1:] or CLIPS  # e.g. python3 scripts/prep-previews.py hoodies
 with ThreadPoolExecutor() as pool:
     list(pool.map(cut, names))
+if not sys.argv[1:]:
+    cover()

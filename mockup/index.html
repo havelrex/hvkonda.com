@@ -8,11 +8,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css?v=8f707203">
-<link rel="stylesheet" href="mockup/mock.css?v=d78c90b9">
+<link rel="stylesheet" href="mockup/home.css?v=3c7f71b5">
+<link rel="stylesheet" href="mockup/turn.css?v=560d0458">
+<script src="mockup/turn.js?v=94f0127b"></script>
 </head>
-<body class="home">
+<body class="flow">
 <header>
-  <a class="brand" href="mockup/index.html" aria-label="Havel Konda, home"><b>KONDA</b> <i>havel</i></a>
+  <a class="brand" href="mockup/index.html" aria-label="hvkonda, home"><b>hvkonda</b></a>
   <nav aria-label="Main">
     <a href="mockup/dev.html">Dev</a>
     <a href="mockup/creative.html">Creative</a>
@@ -26,31 +28,76 @@
   <div class="foot">
     <p class="caption"></p>
     <div class="bars"></div>
-    <button class="pause" type="button">Pause</button>
+    <button class="pause" type="button" hidden>Pause</button>
   </div>
 </div>
 <main>
-<section>
-  <p class="statement">I build an app 1,400 people use every day, win hackathons, and run one.</p>
+<section id="dev" class="panel" aria-label="Dev">
+<canvas id="lines" aria-hidden="true"></canvas>
+<div class="inside">
+<div class="left">
+<h2 class="title-line wipe">Developer</h2>
+<div class="viewer">
+<div data-slide><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="mockup/dev.html#osu-events" aria-label="Open OSU Events App"><img src="assets/images/demo-osu-events.jpg" alt=""></a></div><div class="about"><h3>OSU Events App</h3><p>For finding events and clubs across Oregon State.</p><a class="repo" href="https://apps.apple.com/us/app/oregon-state-events/id1641761931" target="_blank" rel="noopener">App Store ↗</a><p class="won">1,400 daily users</p></div></div>
+<div data-slide hidden><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="mockup/dev.html#minty" aria-label="Open Minty"><img src="assets/images/shot-minty-world.jpg" alt=""></a></div><div class="about"><h3>Minty</h3><p>Pays kids to brush their teeth, and checks it on camera.</p><a class="repo" href="https://github.com/owenkrause/minty" target="_blank" rel="noopener">GitHub ↗</a><p class="won">Won Visa track, DubHacks 2025</p></div></div>
+<div data-slide hidden><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="mockup/dev.html#crwl" aria-label="Open Crwl"><img src="assets/images/demo-crwl.jpg" alt=""></a></div><div class="about"><h3>Crwl</h3><p>8 Claude agents research any topic on the live web at once.</p><a class="repo" href="https://github.com/shuripurin/crwl" target="_blank" rel="noopener">GitHub ↗</a><p class="won">Won Best Use of Ghost, Deep Agents</p></div></div>
+<div data-slide hidden><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="mockup/dev.html#midas" aria-label="Open Midas"><img src="assets/images/demo-midas.jpg" alt=""></a></div><div class="about"><h3>Midas</h3><p>Scores any product from a photo: good buy, wait, or skip.</p><a class="repo" href="https://github.com/havelrex/midas" target="_blank" rel="noopener">GitHub ↗</a><p class="won">Built at DubHacks 2026</p></div></div>
+<div data-slide hidden><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="mockup/dev.html#capstone" aria-label="Open Capstone"><span class="words" aria-hidden="true"><b>Hands</b><i>on terminal</i></span></a></div><div class="about"><h3>Capstone</h3><p>Control your terminal with hand gestures.</p><a class="repo" href="https://github.com/just1nlee/osu-capstone" target="_blank" rel="noopener">GitHub ↗</a><p class="won">In progress</p></div></div>
+<div data-slide hidden><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="mockup/dev.html#bastinel" aria-label="Open Bastinel"><img src="assets/images/demo-bastinel.jpg" alt=""></a></div><div class="about"><h3>Bastinel</h3><p>A chatbot that checks its own answers.</p><a class="repo" href="https://github.com/just1nlee/bastinel" target="_blank" rel="noopener">GitHub ↗</a><p class="won">Built at Quackhacks 2.0</p></div></div>
+</div>
+</div>
+<div class="right">
+<p class="cap">Projects</p>
+<ul>
+<li><a href="mockup/dev.html#osu-events" data-pick aria-current="true"><b>OSU Events App</b><span>React Native, TypeScript, Firebase</span><em><i>Open </i>→</em></a></li>
+<li><a href="mockup/dev.html#minty" data-pick><b>Minty</b><span>Next.js, TypeScript, Prisma, PostgreSQL</span><em><i>Open </i>→</em></a></li>
+<li><a href="mockup/dev.html#crwl" data-pick><b>Crwl</b><span>Python, Claude, PostgreSQL, Next.js</span><em><i>Open </i>→</em></a></li>
+<li><a href="mockup/dev.html#midas" data-pick><b>Midas</b><span>React Native, TypeScript, Supabase, Gemini, Stripe</span><em><i>Open </i>→</em></a></li>
+<li><a href="mockup/dev.html#capstone" data-pick><b>Capstone</b><span>C, JavaScript, Electron, MediaPipe</span><em><i>Open </i>→</em></a></li>
+<li><a href="mockup/dev.html#bastinel" data-pick><b>Bastinel</b><span>TypeScript, Next.js, Tailwind CSS, AWS Lambda</span><em><i>Open </i>→</em></a></li>
+</ul>
+<a class="button" href="mockup/dev.html">All projects</a>
+</div>
+</div>
+<nav class="tabs" aria-label="Open files" style="font:inherit;font-size:13px;line-height:35px;padding:0;backdrop-filter:none;background:#181914"><a href="mockup/dev.html#">dev.tsx</a><a class="cv" href="assets/Havel-Konda-Resume.pdf" target="_blank" type="application/pdf">Resume (PDF)</a><a class="hub" href="https://github.com/havelrex" target="_blank" rel="noopener"><span>github.com/havelrex</span> ↗</a><p aria-hidden="true">Line 1</p></nav>
 </section>
-<section>
-  <h2>Selected work</h2>
-  <div class="features">
-    <a href="mockup/about.html#beaverhacks"><div class="ph ">BeaverHacks event footage</div><p class="name">BeaverHacks</p><p class="soft">A dormant club, now a 481-person hackathon</p></a>
-    <a href="mockup/dev.html#osu-events"><div class="ph ">OSU events app screens</div><p class="name">OSU events</p><p class="soft">1,400 people use it daily</p></a>
-    <a href="mockup/creative.html"><img class="cover" src="assets/images/promo-beaverhacks-2027.jpg" alt=""><p class="name">BeaverHacks 2027</p><p class="soft">Promo</p></a>
-    <a href="mockup/dev.html"><div class="pair"><div class="ph ">Minty demo</div><div class="ph ">Crwl demo</div></div><p class="name">Minty and Crwl</p><p class="soft">Two hackathon wins</p></a>
-  </div>
-</section>
-<section class="exits">
-  <a href="mockup/dev.html"><span>Apps, wins, experience</span><span class="big">DEV</span></a>
-  <a href="mockup/creative.html"><span>Promos, podcast, merch</span><span class="big">CREATIVE</span></a>
+<section id="creative" class="panel" aria-label="Creative">
+<div class="behind-video" aria-hidden="true">
+<video data-wide="assets/video/preview-wide-2027.mp4" data-tall="assets/video/preview-2027.mp4" poster="assets/images/wide-2027.jpg" muted loop playsinline preload="none" tabindex="-1" class=on></video>
+<video data-wide="assets/video/preview-wide-2026.mp4" data-tall="assets/video/preview-2026.mp4" poster="assets/images/wide-2026.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+<video data-wide="assets/video/preview-wide-hoodies.mp4" data-tall="assets/video/preview-hoodies.mp4" poster="assets/images/wide-hoodies.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+<video data-wide="assets/video/preview-wide-2025.mp4" data-tall="assets/video/preview-2025.mp4" poster="assets/images/wide-2025.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+<video data-wide="assets/video/preview-podcast.mp4" data-tall="assets/video/preview-podcast.mp4" poster="assets/images/podcast-bg.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+</div>
+<div class="inside">
+<div class="left">
+<h2 class="title-line">Creative</h2>
+<div class="viewer">
+<div data-slide><p class="kind">Coming in April</p><h3><a href="mockup/beaverhacks-2027.html">BeaverHacks 2027</a></h3><p>Our next hackathon, coming to Oregon State in April.</p></div>
+<div data-slide hidden><p class="kind">Event promo</p><h3><a href="https://www.youtube.com/watch?v=d1Uq-7rU8ec" target="_blank" rel="noopener">BeaverHacks 2026</a></h3><p>The film that kicked off our 2026 hackathon.</p></div>
+<div data-slide hidden><p class="kind">Merch</p><h3><a href="mockup/hoodies.html">BeaverHacks hoodies</a></h3><p>We started a fashion brand to raise money for the hackathon and build hype.</p></div>
+<div data-slide hidden><p class="kind">Event recap</p><h3><a href="https://www.youtube.com/watch?v=BqvABFSGoLs" target="_blank" rel="noopener">BeaverHacks 2025</a></h3><p>Our first big in-person hackathon: 24 hours, about 280 people.</p></div>
+<div data-slide hidden><p class="kind">Podcast</p><h3><a href="https://www.youtube.com/playlist?list=PLi3vX4ejC3YBxtYPx1y7QUtJO9AASO9Z5" target="_blank" rel="noopener">The BeaverHacks Podcast</a></h3><p>Long conversations with engineers, professors and founders.</p></div>
+</div>
+</div>
+<div class="right">
+<ul>
+<li><a href="mockup/beaverhacks-2027.html" data-pick aria-current="true"><b>BeaverHacks 2027</b><span>Coming in April</span><em>Open →</em></a></li>
+<li><a href="https://www.youtube.com/watch?v=d1Uq-7rU8ec" target="_blank" rel="noopener" data-pick><b>BeaverHacks 2026</b><span>Event promo</span><em>Watch ↗</em></a></li>
+<li><a href="mockup/hoodies.html" data-pick><b>BeaverHacks hoodies</b><span>Merch</span><em>Open →</em></a></li>
+<li><a href="https://www.youtube.com/watch?v=BqvABFSGoLs" target="_blank" rel="noopener" data-pick><b>BeaverHacks 2025</b><span>Event recap</span><em>Watch ↗</em></a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLi3vX4ejC3YBxtYPx1y7QUtJO9AASO9Z5" target="_blank" rel="noopener" data-pick><b>The BeaverHacks Podcast</b><span>Podcast</span><em>Watch ↗</em></a></li>
+</ul>
+<a class="button" href="mockup/creative.html">All creative work</a>
+</div>
+</div>
 </section>
 </main>
-<footer>Havel Konda</footer>
-<script src="assets/content.js?v=a27b2572"></script>
-<script src="mockup/mock.js?v=4c9b29e2"></script>
-<script src="assets/site.js?v=b503968d"></script>
-<script src="assets/louver.js?v=03f67ffb"></script>
+<script src="assets/content.js?v=77da6bd9"></script>
+<script src="mockup/mock.js?v=492e0254"></script>
+<script src="assets/site.js?v=0ae4ad10"></script>
+<script src="mockup/louver.js?v=7f125f18"></script>
+<script src="mockup/dev.js?v=405fba8c"></script>
+<script src="mockup/home.js?v=70fe1a51"></script>
 </body>
 </html>

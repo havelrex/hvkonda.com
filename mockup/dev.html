@@ -8,12 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css?v=8f707203">
-<link rel="stylesheet" href="mockup/dev.css?v=cadf9cb5">
+<link rel="stylesheet" href="mockup/dev.css?v=b0e27dd4">
+<link rel="stylesheet" href="mockup/turn.css?v=560d0458">
+<script src="mockup/turn.js?v=94f0127b"></script>
 </head>
 <body>
 <canvas id="lines" aria-hidden="true"></canvas>
 <header>
-  <a class="brand" href="mockup/index.html" aria-label="Havel Konda, home"><b>KONDA</b> <i>havel</i></a>
+  <a class="brand" href="mockup/index.html" aria-label="hvkonda, home"><b>hvkonda</b></a>
   <nav aria-label="Main">
     <a href="mockup/dev.html" aria-current="page">Dev</a>
     <a href="mockup/creative.html">Creative</a>
@@ -25,16 +27,15 @@
 <div data-file="dev">
 <section class="top">
 <h1 class="huge wipe">Developer</h1>
-<p class="say wipe">I build apps, win hackathons, and run one.</p>
 </section>
 <section class="cards" aria-label="Top projects">
 <article class="pick">
-<div class="ph wipe">OSU events demo clip</div>
+<img class="shot wipe" src="assets/images/demo-osu-events.jpg" alt="">
 <p class="won">1,400 daily users</p>
-<h2 class="pick-name"><a class="open" href="mockup/dev.html#osu-events">OSU events</a></h2>
+<h2 class="pick-name"><a class="open" href="mockup/dev.html#osu-events">OSU Events App</a></h2>
 <p>The events app for clubs and organizations across Oregon State.</p>
 <p class="stack">React Native, TypeScript, Firebase</p>
-
+<a class="code" href="https://apps.apple.com/us/app/oregon-state-events/id1641761931" target="_blank" rel="noopener">App Store ↗</a>
 </article>
 <article class="pick">
 <img class="shot wipe" src="assets/images/shot-minty-world.jpg" alt="">
@@ -63,56 +64,62 @@
 </div>
 <article class="file" data-file="osu-events" hidden>
 <p class="behind" aria-hidden="true"><span class="wipe">React Native</span><span class="wipe">&amp; Firebase</span></p>
-<h1 class="huge wipe">OSU events</h1>
-<figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film ph">OSU events demo clip</div></div><figcaption>Demo</figcaption></figure>
-<div class="info"><div><p>The events app for clubs and organizations across Oregon State. 1,400 people use it every day.</p><h2>My role</h2><ul><li>Co-lead development of the app.</li><li>Build the front end: navigation, event tags, and the clubs and organizations pages.</li><li>Launched the expansion to student clubs across campus in March 2026.</li></ul></div><dl><dt>Role</dt><dd>Co-lead developer</dd><dt>For</dt><dd>OSU Honors College</dd><dt>Stack</dt><dd>React Native, TypeScript, Firebase</dd></dl></div>
-<div class="links"><a class="button" href="mockup/dev.html#minty">Next: Minty</a><a class="button" href="mockup/dev.html#">All projects</a></div>
+<div class="trail" role="navigation" aria-label="Projects"><a href="mockup/dev.html#">← All projects</a><a href="mockup/dev.html#bastinel" aria-label="Previous project: Bastinel">Previous</a><a href="mockup/dev.html#minty" aria-label="Next project: Minty">Next</a></div>
+<div class="head"><h1 class="huge wipe">OSU Events App</h1><a class="button" href="https://apps.apple.com/us/app/oregon-state-events/id1641761931" target="_blank" rel="noopener">Download on the App Store ↗</a></div>
+<figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><img src="assets/images/demo-osu-events.jpg" alt="Three screens of the app: events, announcements and campus resources"></div></div><figcaption>From the App Store</figcaption></figure>
+<div class="info"><div><p>The app for finding events and clubs across Oregon State. It started in 2022 as an Honors College thesis project, and 1,400 people now use it every day.</p><p>Another developer and I took over the codebase and now lead it together. We spent months building, testing, and getting campus support to open it up to student clubs. Students sign in with their OSU account, register for events, and get notifications on their phone.</p><h2>My role</h2><ul><li>Build the front end: navigation, event tags, and the clubs and organizations pages.</li><li>Launched the expansion to student clubs across campus in March 2026.</li><li>Presented the app to about 600 new students at Honors College induction.</li></ul></div><dl><dt>Role</dt><dd>Co-lead developer</dd><dt>For</dt><dd>OSU Honors College</dd><dt>Stack</dt><dd>React Native, TypeScript, Firebase</dd><dt>Download</dt><dd><a href="https://apps.apple.com/us/app/oregon-state-events/id1641761931" target="_blank" rel="noopener">App Store</a></dd></dl></div>
+<div class="links"><a class="button" href="mockup/dev.html#bastinel">Previous: Bastinel</a><a class="button" href="mockup/dev.html#minty">Next: Minty</a><a class="button" href="mockup/dev.html#">All projects</a></div>
 </article>
 <article class="file" data-file="minty" hidden>
 <p class="behind" aria-hidden="true"><span class="wipe">Next.js</span><span class="wipe">&amp; Gemini</span></p>
-<h1 class="huge wipe">Minty</h1>
+<div class="trail" role="navigation" aria-label="Projects"><a href="mockup/dev.html#">← All projects</a><a href="mockup/dev.html#osu-events" aria-label="Previous project: OSU Events App">Previous</a><a href="mockup/dev.html#crwl" aria-label="Next project: Crwl">Next</a></div>
+<div class="head"><h1 class="huge wipe">Minty</h1><a class="button" href="https://github.com/owenkrause/minty" target="_blank" rel="noopener">View on GitHub ↗</a></div>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><a class="play" href="https://www.youtube.com/watch?v=6zFIcCkib3g" data-video="6zFIcCkib3g" data-title="Minty demo"><img src="assets/images/demo-minty.jpg" alt=""><span>Play demo</span></a></div></div><figcaption>Demo, 3:16</figcaption></figure>
-<div class="info"><div><p>Gets kids to brush their teeth by paying them for it. Every brush makes a tooth worth more, and parents pay out when it falls out.</p><h2>What we built</h2><ul><li>Gemini checks the brushing on camera in real time.</li><li>Kids and parents each get their own screens.</li><li>Parents set how much each brush is worth from their dashboard.</li><li>Stripe handles the payments.</li></ul></div><dl><dt>Result</dt><dd>Won the Visa track, DubHacks 2025</dd><dt>Field</dt><dd>1,000+ contestants</dd><dt>Team</dt><dd>3 people</dd><dt>Stack</dt><dd>Next.js, TypeScript, Prisma, PostgreSQL</dd><dt>Code</dt><dd><a href="https://github.com/owenkrause/minty" target="_blank" rel="noopener">owenkrause/minty</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/minty-4vcu9m" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
+<div class="info"><div><p>Gets kids to brush their teeth by paying them for it. Every brush makes a tooth worth more, and parents pay out when it falls out.</p><p>The usual tooth fairy rewards losing a tooth, not the brushing that comes before it. In Minty, each tooth works like a small stock that grows with good habits, so kids learn about saving and compound growth along the way.</p><h2>What we built</h2><ul><li>Gemini checks the brushing on camera in real time.</li><li>Kids and parents each get their own screens, with artwork we made ourselves.</li><li>Parents set how much each brush is worth from their dashboard.</li><li>Stripe handles the payments, in test mode.</li></ul></div><dl><dt>Result</dt><dd>Won the Visa track, DubHacks 2025</dd><dt>Field</dt><dd>1,000+ contestants</dd><dt>Team</dt><dd>3 people</dd><dt>Stack</dt><dd>Next.js, TypeScript, Prisma, PostgreSQL</dd><dt>Code</dt><dd><a href="https://github.com/owenkrause/minty" target="_blank" rel="noopener">owenkrause/minty</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/minty-4vcu9m" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><img src="assets/images/shot-minty-world.jpg" alt="The kid's home screen, with a crowned set of teeth on a cloud" loading="lazy"></div></div><figcaption>Kids' home screen</figcaption></figure>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><img src="assets/images/shot-minty-parent.jpg" alt="The parent dashboard, showing teeth ready for payment" loading="lazy"></div></div><figcaption>Parent dashboard</figcaption></figure>
-<div class="links"><a class="button" href="mockup/dev.html#crwl">Next: Crwl</a><a class="button" href="mockup/dev.html#">All projects</a></div>
+<div class="links"><a class="button" href="mockup/dev.html#osu-events">Previous: OSU Events App</a><a class="button" href="mockup/dev.html#crwl">Next: Crwl</a><a class="button" href="mockup/dev.html#">All projects</a></div>
 </article>
 <article class="file" data-file="crwl" hidden>
 <p class="behind" aria-hidden="true"><span class="wipe">Python</span><span class="wipe">&amp; Claude</span></p>
-<h1 class="huge wipe">Crwl</h1>
+<div class="trail" role="navigation" aria-label="Projects"><a href="mockup/dev.html#">← All projects</a><a href="mockup/dev.html#minty" aria-label="Previous project: Minty">Previous</a><a href="mockup/dev.html#midas" aria-label="Next project: Midas">Next</a></div>
+<div class="head"><h1 class="huge wipe">Crwl</h1><a class="button" href="https://github.com/shuripurin/crwl" target="_blank" rel="noopener">View on GitHub ↗</a></div>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><img src="assets/images/demo-crwl.jpg" alt="The Crwl dashboard, with progress, agents and recent activity"></div></div><figcaption>Dashboard</figcaption></figure>
-<div class="info"><div><p>Give it a topic and 8 Claude agents research the live web at once, feeding a dashboard as they go.</p><h2>What we built</h2><ul><li>Each agent takes its own angle, such as news, academic work, or case studies.</li><li>Results stream into one PostgreSQL database as the agents find them.</li><li>A second set of agents labels the results.</li><li>Row locking keeps two agents from picking up the same work.</li></ul></div><dl><dt>Result</dt><dd>Won Best Use of Ghost, Deep Agents Hackathon</dd><dt>Where</dt><dd>AWS Loft, San Francisco</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>Python, Claude, PostgreSQL, Next.js</dd><dt>Code</dt><dd><a href="https://github.com/shuripurin/crwl" target="_blank" rel="noopener">shuripurin/crwl</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/dashe" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
+<div class="info"><div><p>Give it a topic and 8 Claude agents research the live web at once, each from its own angle, such as news, academic work, or case studies. Results appear on a live dashboard as they're found.</p><p>The hard part was running that many agents without them getting in each other's way. Each one has its own database connection, retries when it hits a rate limit, and logs its errors, so one failure doesn't stop the rest.</p><h2>What we built</h2><ul><li>Results stream into one PostgreSQL database, and the dashboard updates every 2 seconds.</li><li>A second set of agents labels the results, using labels you choose.</li><li>Row locking keeps two agents from picking up the same work.</li><li>Labels that don't fit your list are skipped and logged.</li></ul></div><dl><dt>Result</dt><dd>Won Best Use of Ghost, Deep Agents Hackathon</dd><dt>Where</dt><dd>AWS Loft, San Francisco</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>Python, Claude, PostgreSQL, Next.js</dd><dt>Code</dt><dd><a href="https://github.com/shuripurin/crwl" target="_blank" rel="noopener">shuripurin/crwl</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/dashe" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><img src="assets/images/shot-crwl-results.jpg" alt="Labeled research results on coral reef restoration" loading="lazy"></div></div><figcaption>Results</figcaption></figure>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><img src="assets/images/shot-crwl-log.jpg" alt="The activity log of every agent" loading="lazy"></div></div><figcaption>Activity log</figcaption></figure>
-<div class="links"><a class="button" href="mockup/dev.html#midas">Next: Midas</a><a class="button" href="mockup/dev.html#">All projects</a></div>
+<div class="links"><a class="button" href="mockup/dev.html#minty">Previous: Minty</a><a class="button" href="mockup/dev.html#midas">Next: Midas</a><a class="button" href="mockup/dev.html#">All projects</a></div>
 </article>
 <article class="file" data-file="midas" hidden>
 <p class="behind" aria-hidden="true"><span class="wipe">React Native</span><span class="wipe">&amp; Gemini</span></p>
-<h1 class="huge wipe">Midas</h1>
+<div class="trail" role="navigation" aria-label="Projects"><a href="mockup/dev.html#">← All projects</a><a href="mockup/dev.html#crwl" aria-label="Previous project: Crwl">Previous</a><a href="mockup/dev.html#capstone" aria-label="Next project: Capstone">Next</a></div>
+<div class="head"><h1 class="huge wipe">Midas</h1><a class="button" href="https://github.com/havelrex/midas" target="_blank" rel="noopener">View on GitHub ↗</a></div>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><a class="play" href="https://www.youtube.com/watch?v=k7xBu099EYY" data-video="k7xBu099EYY" data-title="Midas demo"><img src="assets/images/demo-midas.jpg" alt=""><span>Play demo</span></a></div></div><figcaption>Demo, 3:42</figcaption></figure>
-<div class="info"><div><p>Take a photo of a product and get a score from 0 to 100, plus one verdict: good buy, wait, or skip.</p><h2>What we built</h2><ul><li>Gemini identifies the product from the photo.</li><li>The server scores its quality, reviews, price, and timing.</li><li>Buy it on the spot, or set a target price and have it bought when the price drops.</li><li>Payments run in Stripe's test mode.</li></ul></div><dl><dt>Built at</dt><dd>DubHacks 2026</dd><dt>Track</dt><dd>Visa</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>React Native, TypeScript, Supabase, Gemini, Stripe</dd><dt>Code</dt><dd><a href="https://github.com/havelrex/midas" target="_blank" rel="noopener">havelrex/midas</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/midas-ud3g6x" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
-<div class="links"><a class="button" href="mockup/dev.html#capstone">Next: Capstone</a><a class="button" href="mockup/dev.html#">All projects</a></div>
+<div class="info"><div><p>Take a photo of a product and get a score from 0 to 100, plus one verdict: good buy, wait, or skip. We built it because comparing prices and reading hundreds of reviews takes too long.</p><p>The score combines quality, reviews, price, and timing, and each part comes with a reason. The hardest part was telling similar products apart, so when Midas can't read the exact model, it asks for another photo instead of guessing.</p><h2>What we built</h2><ul><li>Gemini identifies the product from the photo.</li><li>The server looks up listings and reviews, and filters out wrong matches and suspicious prices.</li><li>Buy it on the spot, or set a target price and have it bought when the price drops.</li><li>Payments run in Stripe's test mode.</li></ul></div><dl><dt>Built at</dt><dd>DubHacks 2026</dd><dt>Track</dt><dd>Visa</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>React Native, TypeScript, Supabase, Gemini, Stripe</dd><dt>Code</dt><dd><a href="https://github.com/havelrex/midas" target="_blank" rel="noopener">havelrex/midas</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/midas-ud3g6x" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
+<div class="links"><a class="button" href="mockup/dev.html#crwl">Previous: Crwl</a><a class="button" href="mockup/dev.html#capstone">Next: Capstone</a><a class="button" href="mockup/dev.html#">All projects</a></div>
 </article>
 <article class="file" data-file="capstone" hidden>
 <p class="behind" aria-hidden="true"><span class="wipe">Electron</span><span class="wipe">&amp; MediaPipe</span></p>
-<h1 class="huge wipe">Capstone</h1>
-<figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film ph">Capstone demo clip</div></div><figcaption>Demo</figcaption></figure>
-<div class="info"><div><p>Control your terminal with hand gestures. A camera reads your hand, and the gesture you make moves, opens, or closes terminal panes.</p><h2>What we're building</h2><ul><li>A working prototype that runs on top of tmux today.</li><li>A companion app where you choose what each gesture does.</li><li>Our own terminal multiplexer in C, to replace tmux.</li></ul></div><dl><dt>For</dt><dd>Oregon State, CS 461/462</dd><dt>Team</dt><dd>4 people</dd><dt>Status</dt><dd>In progress</dd><dt>Stack</dt><dd>C, JavaScript, Electron, MediaPipe</dd><dt>Code</dt><dd><a href="https://github.com/just1nlee/osu-capstone" target="_blank" rel="noopener">just1nlee/osu-capstone</a></dd></dl></div>
-<div class="links"><a class="button" href="mockup/dev.html#bastinel">Next: Bastinel</a><a class="button" href="mockup/dev.html#">All projects</a></div>
+<div class="trail" role="navigation" aria-label="Projects"><a href="mockup/dev.html#">← All projects</a><a href="mockup/dev.html#midas" aria-label="Previous project: Midas">Previous</a><a href="mockup/dev.html#bastinel" aria-label="Next project: Bastinel">Next</a></div>
+<div class="head"><h1 class="huge wipe">Capstone</h1><a class="button" href="https://github.com/just1nlee/osu-capstone" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film words" aria-hidden="true"><b>Hands</b><i>on terminal</i></div></div><figcaption>In progress</figcaption></figure>
+<div class="info"><div><p>Control your terminal with hand gestures. A camera reads your hand, and the gesture you make moves, opens, or closes terminal panes.</p><p>You still type on the keyboard. Gestures are only for getting around, like switching panes or changing the layout. The app waits for a steady pose before it does anything, and holding the pose counts only once.</p><h2>What we're building</h2><ul><li>A working prototype that runs on top of tmux today.</li><li>A companion app where you choose what each gesture does.</li><li>Our own terminal multiplexer in C, to replace tmux.</li></ul></div><dl><dt>For</dt><dd>Oregon State, CS 461/462</dd><dt>Team</dt><dd>4 people</dd><dt>Status</dt><dd>In progress</dd><dt>Stack</dt><dd>C, JavaScript, Electron, MediaPipe</dd><dt>Code</dt><dd><a href="https://github.com/just1nlee/osu-capstone" target="_blank" rel="noopener">just1nlee/osu-capstone</a></dd></dl></div>
+<div class="links"><a class="button" href="mockup/dev.html#midas">Previous: Midas</a><a class="button" href="mockup/dev.html#bastinel">Next: Bastinel</a><a class="button" href="mockup/dev.html#">All projects</a></div>
 </article>
 <article class="file" data-file="bastinel" hidden>
 <p class="behind" aria-hidden="true"><span class="wipe">Next.js</span><span class="wipe">&amp; AWS</span></p>
-<h1 class="huge wipe">Bastinel</h1>
+<div class="trail" role="navigation" aria-label="Projects"><a href="mockup/dev.html#">← All projects</a><a href="mockup/dev.html#capstone" aria-label="Previous project: Capstone">Previous</a><a href="mockup/dev.html#osu-events" aria-label="Next project: OSU Events App">Next</a></div>
+<div class="head"><h1 class="huge wipe">Bastinel</h1><a class="button" href="https://github.com/just1nlee/bastinel" target="_blank" rel="noopener">View on GitHub ↗</a></div>
 <figure class="win "><div class="pane"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="film"><a class="play" href="https://www.youtube.com/watch?v=I92Z40NnrEc" data-video="I92Z40NnrEc" data-title="Bastinel demo"><img src="assets/images/demo-bastinel.jpg" alt=""><span>Play demo</span></a></div></div><figcaption>Demo, 2:00</figcaption></figure>
-<div class="info"><div><p>A chatbot that checks its own answers, so you know how much to trust them.</p><h2>What we built</h2><ul><li>Two AI models each answer your question.</li><li>Two more models judge those answers for accuracy.</li><li>You get one score, along with the reasoning behind it.</li></ul></div><dl><dt>Built at</dt><dd>Quackhacks 2.0</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>TypeScript, Next.js, Tailwind CSS, AWS Lambda</dd><dt>Code</dt><dd><a href="https://github.com/just1nlee/bastinel" target="_blank" rel="noopener">just1nlee/bastinel</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/bastinel" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
-<div class="links"><a class="button" href="mockup/dev.html#osu-events">Next: OSU events</a><a class="button" href="mockup/dev.html#">All projects</a></div>
+<div class="info"><div><p>A chatbot that checks its own answers, so you know how much to trust them. AI often sounds confident even when it's wrong, and most people can't tell when that happens.</p><p>In our first version, every model built on Gemini's answer, which made the results biased. We redesigned it so the models work independently. Using four models for each question takes longer, but the score is more reliable.</p><h2>What we built</h2><ul><li>Two AI models each answer your question.</li><li>Two more models judge those answers for accuracy.</li><li>You get one score, along with the reasoning behind it.</li></ul></div><dl><dt>Built at</dt><dd>Quackhacks 2.0</dd><dt>Team</dt><dd>4 people</dd><dt>Stack</dt><dd>TypeScript, Next.js, Tailwind CSS, AWS Lambda</dd><dt>Code</dt><dd><a href="https://github.com/just1nlee/bastinel" target="_blank" rel="noopener">just1nlee/bastinel</a></dd><dt>Devpost</dt><dd><a href="https://devpost.com/software/bastinel" target="_blank" rel="noopener">devpost.com</a></dd></dl></div>
+<div class="links"><a class="button" href="mockup/dev.html#capstone">Previous: Capstone</a><a class="button" href="mockup/dev.html#osu-events">Next: OSU Events App</a><a class="button" href="mockup/dev.html#">All projects</a></div>
 </article>
 </main>
 <div id="peek" aria-hidden="true"><img alt="" width="300" height="169"></div>
 <nav class="tabs" aria-label="Open files" style="font:inherit;font-size:13px;line-height:35px;padding:0;backdrop-filter:none;background:#181914"><a href="mockup/dev.html#">dev.tsx</a><a class="cv" href="assets/Havel-Konda-Resume.pdf" target="_blank" type="application/pdf">Resume (PDF)</a><a class="hub" href="https://github.com/havelrex" target="_blank" rel="noopener"><span>github.com/havelrex</span> ↗</a><p aria-hidden="true">Line 1</p></nav>
-<script src="assets/content.js?v=a27b2572"></script>
+<script src="assets/content.js?v=77da6bd9"></script>
 <script>content.titles = ["Developer"];</script>
-<script src="assets/site.js?v=b503968d"></script>
-<script src="mockup/dev.js?v=878f8111"></script>
+<script src="assets/site.js?v=0ae4ad10"></script>
+<script src="mockup/dev.js?v=405fba8c"></script>
 </body>
 </html>

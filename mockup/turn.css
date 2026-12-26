@@ -1,0 +1,15 @@
+/* Moving between pages turns them like the Home slideshow. turn.js draws the slats.
+   Browsers without page transitions just open the next page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  /* The menu stays put while the page turns behind it */
+  header { view-transition-name: menu; }
+  ::view-transition { background: #0d0e0a; }
+  ::view-transition-group(menu) { z-index: 1; animation: none; }
+  ::view-transition-old(menu) { display: none; }
+  ::view-transition-new(menu) { animation: none; }
+  ::view-transition-image-pair(root) { isolation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+  /* Hidden until turn.js starts turning it in */
+  ::view-transition-new(root) { clip-path: inset(0 100% 0 0); }
+}

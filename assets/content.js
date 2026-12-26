@@ -10,7 +10,7 @@ const content = {
     { title: "Dev", text: "Technical projects", link: "dev.html", clip: "dev" },
     { title: "Media", text: "Projects, promos, photography", link: "media.html", clip: "media" },
     { title: "Roles", text: "BeaverHacks, Oregon State, SAIF", link: "roles.html", clip: "roles" },
-    { title: "Contact", text: "LinkedIn, email", link: "contact.html", clip: "contact" },
+    { title: "Contact", text: "LinkedIn, Instagram", link: "contact.html", clip: "contact" },
   ],
 
   // link: the project's landing page, or its GitHub repo
@@ -71,5 +71,5 @@ const content = {
     },
   ],
 
-  contact: { linkedin: "", email: "" },
+  contact: { linkedin: "https://linkedin.com/in/havelkonda", instagram: "https://instagram.com/havelkonda" },
 };

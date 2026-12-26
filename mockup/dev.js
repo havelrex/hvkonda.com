@@ -4,6 +4,9 @@
   const LINE = 20;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.querySelector("#lines");
+  // On Home this page is one part of a longer scroll, so lines count from where it starts.
+  const part = document.querySelector("#dev");
+  const scrolled = () => Math.round(canvas.getBoundingClientRect().top - (part || document.body).getBoundingClientRect().top);
   const c = canvas.getContext("2d");
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -20,7 +23,8 @@
   const draw = (now) => {
     queued = false;
     c.clearRect(0, 0, wide, high);
-    const first = Math.floor(scrollY / LINE), last = Math.ceil((scrollY + high) / LINE);
+    const from = scrolled();
+    const first = Math.floor(from / LINE), last = Math.ceil((from + high) / LINE);
     const span = (wide - gutter) / columns;
     const fit = Math.floor(span / letter);
     let busy = false;
@@ -28,7 +32,7 @@
       if (!seen.has(line)) seen.set(line, now + random(line, 99) * 350);
       const done = calm ? 1 : Math.min(Math.max((now - seen.get(line)) / 800, 0), 1);
       if (done < 1) busy = true;
-      const y = line * LINE - scrollY + 14;
+      const y = line * LINE - from + 14;
       c.fillStyle = "#74756e";
       c.textAlign = "right";
       c.fillText(line + 1, gutter - 14, y);
@@ -50,7 +54,7 @@
   const size = () => {
     const scale = Math.min(devicePixelRatio, 2);
     wide = document.documentElement.clientWidth;
-    high = innerHeight;
+    high = part ? part.offsetHeight : innerHeight;
     canvas.width = wide * scale;
     canvas.height = high * scale;
     c.setTransform(scale, 0, 0, scale, 0, 0);
@@ -60,8 +64,10 @@
     columns = Number(css("--n"));
     // Round the cards up to a whole line so the lists below sit on the numbers.
     const cards = document.querySelector(".cards");
-    cards.style.paddingBottom = "0px";
-    cards.style.paddingBottom = `${(LINE - (cards.getBoundingClientRect().height % LINE)) % LINE}px`;
+    if (cards) {
+      cards.style.paddingBottom = "0px";
+      cards.style.paddingBottom = `${(LINE - (cards.getBoundingClientRect().height % LINE)) % LINE}px`;
+    }
     ask();
   };
 
@@ -130,6 +136,7 @@
   const home = tabs.querySelector("a");
   let spot = 0, open = null;
   const route = () => {
+    if (part) return;
     const name = location.hash.slice(1);
     const view = views.find((v) => v.dataset.file === name) || views[0];
     if (view === open) return;
@@ -187,11 +194,11 @@
   let lastY = 0;
   addEventListener("scroll", () => {
     if (open === views[0]) lastY = scrollY;
-    at.textContent = `Line ${Math.floor(scrollY / LINE) + 1}`;
-    ask();
+    at.textContent = `Line ${Math.floor(scrolled() / LINE) + 1}`;
+    if (!part) ask(); // On Home the grid moves with its part, so there is nothing to redraw.
   }, { passive: true });
   addEventListener("resize", size);
   addEventListener("hashchange", route);
   size();
-  document.fonts.ready.then(() => { size(); route(); });
+  document.fonts.ready.then(() => { size(); if (part) arm(part); else route(); });
 })();
