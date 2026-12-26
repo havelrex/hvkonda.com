@@ -104,8 +104,7 @@ li:hover, li:focus-within { z-index: 1; }
 .tabs a { padding: 0 18px; border-right: 1px solid #33342e; color: #a3a39c; }
 .tabs a[aria-current] { background: var(--bg); color: var(--ink); box-shadow: inset 0 2px var(--red); }
 .tabs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.tabs .cv { margin-left: auto; border: 0; color: var(--ink); }
-.tabs .hub { border: 0; color: var(--ink); }
+.tabs .hub { margin-left: auto; border: 0; color: var(--ink); }
 .tabs p { padding: 0 18px; color: #a3a39c; }
 footer { display: none; }
 [hidden] { display: none !important; }

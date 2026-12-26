@@ -53,8 +53,7 @@
 .tabs { position: relative; z-index: 1; flex: none; justify-self: stretch; display: flex; height: var(--bar); border-top: 1px solid #33342e; border-radius: 0; }
 .tabs a { padding: 0 18px; border-right: 1px solid #33342e; color: #a3a39c; }
 .tabs a:hover { color: var(--ink); }
-.tabs .cv { margin-left: auto; border: 0; color: var(--ink); }
-.tabs .hub { border: 0; color: var(--ink); }
+.tabs .hub { margin-left: auto; border: 0; color: var(--ink); }
 .tabs p { padding: 0 18px; color: #a3a39c; }
 #peek { display: none; }
 
